@@ -35,10 +35,10 @@ dependencies:
     specifier: ^3.0.3
     version: 3.2.0
   sass-embedded:
-    specifier: 1.83.0
+    specifier: ^1.83.0
     version: 1.83.0
   sass-loader:
-    specifier: 16.0.3
+    specifier: ^16.0.3
     version: 16.0.3(sass-embedded@1.83.0)
   semantic-release:
     specifier: ^24.1.2
