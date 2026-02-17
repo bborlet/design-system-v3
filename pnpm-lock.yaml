@@ -34,6 +34,9 @@ dependencies:
   maska:
     specifier: ^3.0.3
     version: 3.2.0
+  patternomaly:
+    specifier: ^1.3.2
+    version: 1.3.2
   sass-embedded:
     specifier: ^1.83.0
     version: 1.83.0
@@ -5573,6 +5576,10 @@ packages:
     resolution: {integrity: sha512-//nshmD55c46FuFw26xV/xFAaB5HF9Xdap7HJBBnrKdAd6/GxDBaNA1870O79+9ueg61cZLSVc+OaFlfmObYVQ==}
     engines: {node: '>= 14.16'}
     dev: true
+
+  /patternomaly@1.3.2:
+    resolution: {integrity: sha512-70UhA5+ZrnNgdfDBKXIGbMHpP+naTzfx9vPT4KwIdhtWWs0x6FWZRJQMXXhV2jcK0mxl28FA/2LPAKArNG058Q==}
+    dev: false
 
   /picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
