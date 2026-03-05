@@ -127,7 +127,7 @@
     "access": "public"
   },
   "overrides": {
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.27.0",
     "parse5": "7.1.2",
     "npm": "^11.8.1",
     "undici": "^6.21.0",
@@ -135,7 +135,7 @@
   },
   "pnpm": {
     "overrides": {
-      "esbuild": "^0.25.0",
+      "esbuild": "^0.27.0",
       "undici": "^6.21.0",
       "glob": ">=10.5.0",
       "js-yaml": ">=4.1.1",
