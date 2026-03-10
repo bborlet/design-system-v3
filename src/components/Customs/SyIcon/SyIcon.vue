@@ -68,7 +68,7 @@
 		:size="props.size"
 		:role="props.role"
 		:aria-label="props.decorative ? undefined : props.label"
-		:aria-hidden="props.decorative ? 'true' : undefined"
+		:aria-hidden="props.decorative ? true : undefined"
 	>
 		{{ icon }}
 	</v-icon>
