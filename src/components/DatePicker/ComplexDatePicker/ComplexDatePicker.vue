@@ -1145,7 +1145,7 @@
 						:aria-controls="datePickerContentId"
 						:aria-label="labelWithAsterisk || props.placeholder || props.label"
 						:title="labelWithAsterisk || props.placeholder || props.label"
-						tabindex="0"
+						tabindex="-1"
 					>
 						<DateTextInput
 							ref="dateCalendarTextInputRef"
