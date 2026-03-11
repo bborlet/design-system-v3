@@ -1122,6 +1122,7 @@
 			<VMenu
 				v-model="isDatePickerVisible"
 				:activator="menuActivatorRef"
+				:activator-props="{ 'aria-haspopup': 'dialog' }"
 				:min-width="0"
 				location="bottom"
 				:close-on-content-click="false"
@@ -1130,9 +1131,8 @@
 				transition="fade-transition"
 				:offset="[0, 10]"
 				:content-props="{
-					role: 'dialog',
-					'aria-modal': 'true',
 					'aria-labelledby': dialogTitleId,
+					'aria-label': labelWithAsterisk || props.placeholder || props.label,
 				}"
 			>
 				<template #activator>
@@ -1145,6 +1145,7 @@
 						:aria-controls="datePickerContentId"
 						:aria-label="labelWithAsterisk || props.placeholder || props.label"
 						:title="labelWithAsterisk || props.placeholder || props.label"
+						aria-autocomplete="none"
 						tabindex="0"
 					>
 						<DateTextInput
@@ -1155,10 +1156,11 @@
 							:placeholder="props.placeholder"
 							:format="props.format"
 							:date-format-return="props.dateFormatReturn"
+							:aria-label="labelWithAsterisk || props.placeholder || props.label"
 							:required="props.required"
 							:disabled="props.disabled"
 							:readonly="props.readonly"
-							:title="props.title"
+							:title="props.title || labelWithAsterisk || props.placeholder || props.label || undefined"
 							:is-outlined="props.isOutlined"
 							:display-icon="props.displayIcon"
 							:display-append-icon="props.displayAppendIcon"
