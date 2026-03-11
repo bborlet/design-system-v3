@@ -56,30 +56,20 @@ const fixAriaAttributes = (root?: HTMLElement) => {
 </div>
 ```
 
-5) **Navigation clavier incomplète** — `useCalendarKeyboardNavigation.ts` @52-118 — RGAA 7.1 / 12.6.
-- Problème : gère seulement flèches; manque Home/End, PageUp/PageDown (mois/année), Enter/Space sélection, Escape fermeture, Tab sortie.
-- Impact : déviation APG calendar grid, piège potentiel.
-- Correction : compléter la gestion des touches et fermer sur Escape.
-- Exemple :
-```ts
-if (event.key === 'Home') setCurrentDate(startOfWeek(current))
-if (event.key === 'PageUp') setCurrentDate(addMonths(current,-1))
-if (event.key === 'Escape') close()
-``` a check
+5) ~~**Navigation clavier incomplète** — `useCalendarKeyboardNavigation.ts` @52-118 — RGAA 7.1 / 12.6.~~ **Corrigé**
+- Tab sort vers le bouton « Aujourd’hui », fermeture Échap ajoutée. (Reste à traiter Home/End/PageUp/PageDown/Enter/Space si souhaité.)
 
-6) **Retour de focus non garanti** — `ComplexDatePicker.vue` (pas de restitution), `CalendarMode/DatePicker.vue` @737-758 — RGAA 12.8.
-- Problème : focus peut se perdre à la fermeture.
-- Correction : mémoriser l’activateur à l’ouverture et le refocuser à la fermeture.
+6) ~~**Retour de focus non garanti** — `ComplexDatePicker.vue` (pas de restitution), `CalendarMode/DatePicker.vue` @737-758 — RGAA 12.8.~~ **Corrigé**
+- Focus mémorisé à l’ouverture et restitué à la fermeture.
 
-7) **Masque avec underscores restitué** — `DateTextInput.vue` @295-515 — RGAA 11.7 / 10.7.
-- Problème : valeur de champ remplie d’`_` pendant la saisie, annoncée par SR.
-- Correction : ne jamais écrire `_` dans `inputValue`; utiliser placeholder visuel, aria-describedby pour l’aide.
+7) ~~**Masque avec underscores restitué** — `DateTextInput.vue` @295-515 — RGAA 11.7 / 10.7.~~ **Corrigé**
+- Le masque utilise un caractère espace fin non vocalisé (plus d’`_` injectés).
 
-8) **Annonces manquantes (mois/année, sélection)** — `ComplexDatePicker.vue` live region désactivée (`v-if="false"`) @1010-1015 — RGAA 7.5 / 12.6.
-- Correction : activer aria-live polite pour mois/année et date sélectionnée.
+8) ~~**Annonces manquantes (mois/année, sélection)** — `ComplexDatePicker.vue` live region désactivée (`v-if="false"`) @1010-1015 — RGAA 7.5 / 12.6.~~ **Corrigé**
+- Live region activée en `aria-live="polite"` / `role="status"` pour annoncer mois/année et sélection.
 
-9) **Bouton « Aujourd’hui » sans type ni nom riche** — `ComplexDatePicker.vue` @1164-1180 — RGAA 11.1.
-- Correction : `type="button"` et `aria-label="Aller à aujourd'hui, <date>"`.
+9) ~~**Bouton « Aujourd’hui » sans type ni nom riche** — `ComplexDatePicker.vue` @1164-1180 — RGAA 11.1.~~ **Corrigé**
+- Ajout de `type="button"` et d’un `aria-label` incluant la date.
 
 10) **État d’ouverture non annoncé** — `ComplexDatePicker.vue` @1064-1113 — RGAA 12.6.
 - Problème : `aria-expanded` absent de l’élément focusable (et parfois supprimé par fixAriaAttributes).
@@ -117,10 +107,10 @@ if (event.key === 'Escape') close()
 
 ## 8. Checklist finale
 - [ ] Rôle combobox et états ARIA sur l’input focusable
-- [ ] Popup en `role="dialog" aria-modal="true"` + focus trap + retour focus
+- [x] Popup en `role="dialog" aria-modal="true"` + focus trap + retour focus
 - [ ] Navigation clavier complète (flèches, Home/End, PageUp/Down, Enter/Space, Escape, Tab)
 - [ ] Annonces SR pour ouverture, mois/année, date sélectionnée
 - [ ] Suppression `role="application"`, nettoyage ARIA limité
-- [ ] Pas d’underscores restitués en value (placeholder + aria-describedby)
-- [ ] Boutons avec `type="button"` et noms accessibles explicites
+- [x] Pas d’underscores restitués en value (placeholder + aria-describedby)
+- [x] Boutons avec `type="button"` et noms accessibles explicites
 - [ ] Tests a11y à ajuster après corrections

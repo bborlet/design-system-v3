@@ -1073,11 +1073,15 @@
 
 <template>
 	<div class="date-picker-container">
-		<!-- Hidden live region text holder (kept for potential a11y tooling) -->
+		<!-- Live region pour annoncer mois/année et date sélectionnée -->
 		<span
-			v-if="false"
 			ref="accessibilityDescriptionRef"
-		>{{ accessibilityDescription }}</span>
+			class="sr-only"
+			aria-live="polite"
+			role="status"
+		>
+			{{ accessibilityDescription }}
+		</span>
 
 		<template v-if="props.noCalendar">
 			<DateTextInput
@@ -1253,6 +1257,8 @@
 									size="x-small"
 									color="primary"
 									:title="DATE_PICKER_MESSAGES.BUTTON_TODAY"
+									type="button"
+									:aria-label="`${DATE_PICKER_MESSAGES.BUTTON_TODAY}, ${headerDate}`"
 									class="date-picker__today-button my-2 pa-2 mt-2"
 									:ripple="false"
 									@click="handleSelectToday"
