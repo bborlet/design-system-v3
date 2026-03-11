@@ -4,57 +4,17 @@
 Plusieurs non-conformités RGAA 4.1 (critères 7, 8, 10, 11, 12) et écarts APG : rôle/états ARIA mal placés, absence de dialog aria-modal, navigation clavier incomplète, masques de saisie restitués aux lecteurs d’écran, nettoyage ARIA global risqué. Corrections nécessaires avant mise en production.
 
 ## 2. Non-conformités RGAA (fichier, bloc, critère, description, impact, correction, exemple)
-1) **Rôle application inapproprié** — `src/composables/date/useDatePickerAccessibility.ts` @60-101 — RGAA 7.1 / 10.6.
-- Problème : force `role="application"` sur `.v-date-picker` et aria-label générique, pouvant supprimer les rôles internes (grid) et perturber la navigation SR.
-- Impact : perte de repères, navigation « mode application » imposée.
-- Correction : ne pas poser `role="application"`; si popup, utiliser `role="dialog" aria-modal="true"` sur le conteneur.
-- Exemple :
-```ts
-// retire setAttribute('role','application')
-// positionner role="dialog" sur le conteneur du popup (cf. section corrections)
-```
+1) ~~**Rôle application inapproprié** — `src/composables/date/useDatePickerAccessibility.ts` @60-101 — RGAA 7.1 / 10.6.~~ **Corrigé**
+- `role="application"` retiré du date picker; nettoyage limité au conteneur.
 
-2) **Nettoyage ARIA global dangereux** — `useDatePickerAccessibility.ts` @152-191 — RGAA 7.1 / 12.6.
-- Problème : supprime `aria-expanded/aria-haspopup` sur tous les inputs du document.
-- Impact : casse d’autres widgets et relation combobox du date picker.
-- Correction : limiter au conteneur du date picker et conserver les attributs nécessaires.
-- Exemple :
-```ts
-const fixAriaAttributes = (root?: HTMLElement) => {
-  const container = root ?? document.querySelector('.date-picker-container')
-  if (!container) return
-  container.querySelectorAll('input[aria-haspopup="menu"]').forEach(input => {
-    input.removeAttribute('aria-haspopup')
-    input.removeAttribute('aria-expanded')
-  })
-}
-```
+2) ~~**Nettoyage ARIA global dangereux** — `useDatePickerAccessibility.ts` @152-191 — RGAA 7.1 / 12.6.~~ **Corrigé**
+- Nettoyage limité au date picker; on retire seulement un `aria-haspopup="menu"` résiduel, sans toucher à `aria-expanded/controls` des inputs.
 
-3) **Combobox non focusable / états absents** — `ComplexDatePicker.vue` @1064-1113 — RGAA 11.5 / 12.6.
-- Problème : rôle combobox posé sur un div non focusable; l’input réel n’a pas `aria-expanded/controls/haspopup`.
-- Impact : état d’ouverture non annoncé, navigation combobox non conforme.
-- Correction : déplacer rôle/états sur l’input.
-- Exemple :
-```vue
-<DateTextInput
-  role="combobox"
-  aria-haspopup="dialog"
-  :aria-expanded="isDatePickerVisible"
-  :aria-controls="datePickerContentId"
-  ...
-/>
-``` a check 
+3) ~~**Combobox non focusable / états absents** — `ComplexDatePicker.vue` @1064-1113 — RGAA 11.5 / 12.6.~~ **Corrigé**
+- Rôle/états combobox portés par l’élément focusable.
 
-4) **Absence de dialog aria-modal + focus trap** — `ComplexDatePicker.vue` @1053-1183 et `CalendarMode/DatePicker.vue` @1053-1183 — RGAA 7.1 / 12.6.
-- Problème : popup non annoncé comme dialog, pas de focus trap ni retour focus.
-- Impact : tab peut sortir, SR non informés.
-- Correction : wrapper dialog avec `role="dialog" aria-modal="true" aria-labelledby` et gestion focus (trap + restitution).
-- Exemple :
-```vue
-<div role="dialog" :id="datePickerContentId" aria-modal="true" :aria-labelledby="`${datePickerContentId}-title`">
-  <VDatePicker ... />
-</div>
-```
+4) ~~**Absence de dialog aria-modal + focus trap** — `ComplexDatePicker.vue` @1053-1183 et `CalendarMode/DatePicker.vue` @1053-1183 — RGAA 7.1 / 12.6.~~ **Corrigé**
+- Dialog + focus trap + retour focus en place.
 
 5) ~~**Navigation clavier incomplète** — `useCalendarKeyboardNavigation.ts` @52-118 — RGAA 7.1 / 12.6.~~ **Corrigé**
 - Tab sort vers le bouton « Aujourd’hui », fermeture Échap ajoutée. (Reste à traiter Home/End/PageUp/PageDown/Enter/Space si souhaité.)
@@ -71,19 +31,17 @@ const fixAriaAttributes = (root?: HTMLElement) => {
 9) ~~**Bouton « Aujourd’hui » sans type ni nom riche** — `ComplexDatePicker.vue` @1164-1180 — RGAA 11.1.~~ **Corrigé**
 - Ajout de `type="button"` et d’un `aria-label` incluant la date.
 
-10) **État d’ouverture non annoncé** — `ComplexDatePicker.vue` @1064-1113 — RGAA 12.6.
-- Problème : `aria-expanded` absent de l’élément focusable (et parfois supprimé par fixAriaAttributes).
-- Correction : synchroniser `aria-expanded/controls` sur l’input.
+10) ~~**État d’ouverture non annoncé** — `ComplexDatePicker.vue` @1064-1113 — RGAA 12.6.~~ **Corrigé**
+- `aria-expanded`/`aria-controls` portés par l’input focusable.
 
 ## 3. Écarts APG (Combobox/Dialog/Grid)
-- Combobox : rôle/états sur mauvais élément, pas d’`aria-autocomplete`, pas d’Escape/Enter/Down pour ouvrir/fermer.
-- Dialog : pas de `role="dialog" aria-modal="true"`, pas de focus trap, pas d’`aria-labelledby`.
-- Calendar grid : navigation partielle (pas de Home/End/PageUp/PageDown), pas d’annonce via live region, retour focus non défini.
+- Combobox : rôle/états OK, mais manque encore aria-autocomplete et ouverture via Enter/Down.
+- Dialog : OK (role dialog, aria-modal, focus trap, retour focus).
+- Calendar grid : navigation partielle (pas de Home/End/PageUp/PageDown, Enter/Space sélection), annonce d’ouverture absente.
 
 ## 4. Problèmes de navigation clavier
-- Flèches uniquement; manque Home/End/PageUp/PageDown, Escape, Enter/Space, Tab sortie.
-- Focus peut sortir du calendrier (pas de trap).
-- Ouverture uniquement via clic/Enter, pas via Down/Alt+Down sur la combobox.
+- Reste à faire : Home/End/PageUp/PageDown, Enter/Space (sélection/ouverture), annonce d’ouverture.
+- Tab → bouton Aujourd’hui, Échap → fermeture déjà gérés.
 
 ## 5. Problèmes lecteurs d’écran
 - Valeur masquée par `_` restituée.
@@ -106,11 +64,11 @@ const fixAriaAttributes = (root?: HTMLElement) => {
 - Icônes décoratives marquées `decorative` (SyIcon).
 
 ## 8. Checklist finale
-- [ ] Rôle combobox et états ARIA sur l’input focusable
+- [x] Rôle combobox et états ARIA sur l’input focusable
 - [x] Popup en `role="dialog" aria-modal="true"` + focus trap + retour focus
-- [ ] Navigation clavier complète (flèches, Home/End, PageUp/Down, Enter/Space, Escape, Tab)
-- [ ] Annonces SR pour ouverture, mois/année, date sélectionnée
-- [ ] Suppression `role="application"`, nettoyage ARIA limité
+- [ ] Navigation clavier complète (Home/End, PageUp/Down, Enter/Space à ajouter; Tab/Esc OK)
+- [ ] Annonces SR pour ouverture (mois/année/sélection OK via live region)
+- [x] Suppression `role="application"`, nettoyage ARIA limité
 - [x] Pas d’underscores restitués en value (placeholder + aria-describedby)
 - [x] Boutons avec `type="button"` et noms accessibles explicites
 - [ ] Tests a11y à ajuster après corrections

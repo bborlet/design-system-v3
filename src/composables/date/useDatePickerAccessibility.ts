@@ -165,25 +165,15 @@ export function useDatePickerAccessibility() {
 
 			if (!container) return
 
-			if (container instanceof HTMLElement) {
-				container.removeAttribute('aria-expanded')
-				container.removeAttribute('aria-haspopup')
+			const datePicker = container.querySelector('.v-date-picker') ?? container
+			if (datePicker instanceof HTMLElement && datePicker.getAttribute('role') === 'application') {
+				datePicker.removeAttribute('role')
 			}
 
-			// Supprimer les attributs ARIA invalides uniquement dans le date picker
-			const elementsWithAriaHaspopup = container.querySelectorAll('[aria-haspopup="menu"]')
-			elementsWithAriaHaspopup.forEach((element) => {
-				if (!element) return
-				element.removeAttribute('aria-haspopup')
-			})
-
-			const inputElements = container.querySelectorAll('input[aria-haspopup="menu"], input[aria-expanded]')
-			inputElements.forEach((input) => {
-				if (!input) return
-				input.removeAttribute('aria-haspopup')
-				input.removeAttribute('aria-expanded')
-				// Laisser aria-controls intact pour conserver les relations valides
-			})
+			// Supprimer uniquement les aria-haspopup="menu" résiduels sur le date picker lui-même
+			if (datePicker instanceof HTMLElement && datePicker.getAttribute('aria-haspopup') === 'menu') {
+				datePicker.removeAttribute('aria-haspopup')
+			}
 		}
 		catch {
 			// Do nothing

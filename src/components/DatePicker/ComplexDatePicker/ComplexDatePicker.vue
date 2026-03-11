@@ -1143,6 +1143,7 @@
 						aria-haspopup="dialog"
 						:aria-expanded="isDatePickerVisible"
 						:aria-controls="datePickerContentId"
+						tabindex="0"
 					>
 						<DateTextInput
 							ref="dateCalendarTextInputRef"
@@ -1152,8 +1153,6 @@
 							:placeholder="props.placeholder"
 							:format="props.format"
 							:date-format-return="props.dateFormatReturn"
-							:aria-expanded="isDatePickerVisible"
-							:aria-controls="datePickerContentId"
 							:required="props.required"
 							:disabled="props.disabled"
 							:readonly="props.readonly"
