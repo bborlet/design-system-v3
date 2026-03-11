@@ -65,7 +65,7 @@ const fixAriaAttributes = (root?: HTMLElement) => {
 if (event.key === 'Home') setCurrentDate(startOfWeek(current))
 if (event.key === 'PageUp') setCurrentDate(addMonths(current,-1))
 if (event.key === 'Escape') close()
-```
+``` a check
 
 6) **Retour de focus non garanti** — `ComplexDatePicker.vue` (pas de restitution), `CalendarMode/DatePicker.vue` @737-758 — RGAA 12.8.
 - Problème : focus peut se perdre à la fermeture.
