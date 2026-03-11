@@ -1143,6 +1143,8 @@
 						aria-haspopup="dialog"
 						:aria-expanded="isDatePickerVisible"
 						:aria-controls="datePickerContentId"
+						:aria-label="labelWithAsterisk || props.placeholder || props.label"
+						:title="labelWithAsterisk || props.placeholder || props.label"
 						tabindex="0"
 					>
 						<DateTextInput
