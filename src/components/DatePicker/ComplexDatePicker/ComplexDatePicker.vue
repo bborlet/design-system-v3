@@ -1152,6 +1152,8 @@
 							:placeholder="props.placeholder"
 							:format="props.format"
 							:date-format-return="props.dateFormatReturn"
+							:aria-expanded="isDatePickerVisible"
+							:aria-controls="datePickerContentId"
 							:required="props.required"
 							:disabled="props.disabled"
 							:readonly="props.readonly"
