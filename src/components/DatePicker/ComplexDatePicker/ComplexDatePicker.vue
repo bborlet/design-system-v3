@@ -704,6 +704,11 @@
 				currentYearName.value = newYear
 			}
 		},
+		closeDatePicker: () => {
+			isDatePickerVisible.value = false
+			emit('closed')
+			clearValidation()
+		},
 	})
 
 	/**

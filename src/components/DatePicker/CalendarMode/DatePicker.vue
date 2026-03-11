@@ -685,6 +685,11 @@
 				preventCloseOnKeyboardNavigation.value = false
 			})
 		},
+		closeDatePicker: () => {
+			isDatePickerVisible.value = false
+			emit('closed')
+			validateDates()
+		},
 	})
 
 	const validateOnSubmit = () => {
